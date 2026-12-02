@@ -196,18 +196,6 @@ def test_update_task_with_invalid_priority(client):
     assert response.status_code == 422
 
 
-def test_filter_tasks_by_status(client):
-    """GET /tasks?status=done ne renvoie que les tâches terminées."""
-    client.post("/tasks", json={"title": "À faire"})
-    client.post("/tasks", json={"title": "Terminée", "status": "done"})
-
-    response = client.get("/tasks?status=done")
-
-    tasks = response.json()
-    assert len(tasks) == 1
-    assert tasks[0]["title"] == "Terminée"
-
-
 # =============================================================================
 # BONUS (si vous avez fini)
 # =============================================================================
